@@ -2,7 +2,6 @@
 #
 # Only repackaged prebuilt upstream releases (`-bin` packages) are supported.
 # Each package has exactly one source archive in its PKGBUILD.
-schema = 1
 
 # Name of the pacman repository and database file (`<repo>.db.tar.gz`).
 repo = "archrepo"
