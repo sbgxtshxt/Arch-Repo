@@ -1,7 +1,7 @@
 # Maintainer: sbgxtshxt <228515466+sbgxtshxt@users.noreply.github.com>
 
 pkgname=myune_music-bin
-pkgver=0.9.8
+pkgver=0.9.7
 pkgrel=1
 pkgdesc="基于 Flutter 的跨平台本地音乐播放器（预编译二进制）"
 arch=('x86_64')
@@ -29,7 +29,7 @@ provides=("myune_music=${pkgver}")
 conflicts=('myune_music')
 options=('!debug' '!strip')
 source=("myune_music-${pkgver}.tar.xz::${url}/releases/download/v${pkgver}/MyuneMusic_v${pkgver}_linux-x64.tar.xz")
-sha256sums=('56a387517197aec9ef616e8e8311181bdfef31c710385fc16d1afce3970f656a')
+sha256sums=('9ee4cb37178e9925ef0da6adde2ce007061f85c44e70311f9a5dd29c23096502')
 
 package() {
   local _dir="bundle"
