@@ -1,0 +1,15 @@
+# Build artifacts
+packages/*/src/
+packages/*/pkg/
+packages/*/*.pkg.tar.zst
+packages/*/*.pkg.tar.zst.sig
+packages/*/*.pkg.tar.*
+packages/*/*.tar.*
+packages/*/*.zip
+site/
+
+# Local secrets and scratch files
+.secrets/
+*.log
+__pycache__/
+.ruff_cache/

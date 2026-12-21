@@ -1,0 +1,17 @@
+# Arch-Repo configuration.
+#
+# Only repackaged prebuilt upstream releases (`-bin` packages) are supported.
+# Each package has exactly one source archive in its PKGBUILD.
+schema = 1
+
+# Name of the pacman repository and database file (`<repo>.db.tar.gz`).
+repo = "archrepo"
+
+[[package]]
+name = "myune_music-bin"
+pkgbuild = "packages/myune_music-bin/PKGBUILD"
+upstream = "xiaobaimc/myune_music"
+# fnmatch pattern; {version} is replaced with the numeric version.
+asset = "*linux-x64.tar.xz"
+# Prefix stripped from the release tag to get pkgver.
+tag_prefix = "v"
