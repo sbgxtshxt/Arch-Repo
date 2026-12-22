@@ -2,7 +2,7 @@
 
 pkgname=piclist-bin
 pkgver=3.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc="A powerful cloud storage and image hosting management tool (prebuilt binary)"
 arch=('x86_64')
 url="https://github.com/Kuingsmile/PicList"
@@ -11,7 +11,7 @@ depends=(
   'alsa-lib'
   'at-spi2-core'
   'cairo'
-  'cups'
+  'libcups'
   'dbus'
   'expat'
   'gcc-libs'

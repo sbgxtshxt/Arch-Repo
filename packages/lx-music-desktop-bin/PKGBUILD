@@ -2,7 +2,7 @@
 
 pkgname=lx-music-desktop-bin
 pkgver=2.12.7
-pkgrel=1
+pkgrel=2
 pkgdesc="一个基于 Electron 的音乐软件（预编译二进制）"
 arch=('x86_64')
 url="https://github.com/lyswhut/lx-music-desktop"
@@ -11,7 +11,7 @@ depends=(
   'alsa-lib'
   'at-spi2-core'
   'cairo'
-  'cups'
+  'libcups'
   'dbus'
   'expat'
   'gcc-libs'
