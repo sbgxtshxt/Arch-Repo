@@ -34,17 +34,6 @@ depends=(
   'xdg-utils'
   'zlib'
 )
-optdepends=(
-  'mihomo: Mihomo core'
-  'hysteria: Hysteria core'
-  'naiveproxy: Naiveproxy core'
-  'v2ray: v2fly core'
-  'brook: Brook core'
-  'clash-geoip: Country.mmdb for mihomo'
-  'v2ray-geoip: additional GeoIP data'
-  'v2ray-domain-list-community: additional domain lists'
-  'sudo: run core with elevated privileges'
-)
 provides=('v2rayn')
 conflicts=('v2rayn')
 replaces=('v2rayn')
@@ -65,17 +54,6 @@ package() {
 
   install -dm755 "$pkgdir/usr/lib/v2rayn"
   cp -a "$_work/opt/v2rayN/." "$pkgdir/usr/lib/v2rayn/"
-
-  # Upstream bundles Xray and sing-box; link optional system cores into the
-  # same layout used by v2rayN so mihomo/hysteria/etc. work when installed.
-  local _bindir="$pkgdir/usr/lib/v2rayn/bin"
-  install -d "$_bindir/mihomo" "$_bindir/v2fly_v5" "$_bindir/hysteria2" \
-    "$_bindir/naiveproxy" "$_bindir/brook"
-  ln -s /usr/bin/mihomo "$_bindir/mihomo/mihomo"
-  ln -s /usr/bin/v2ray "$_bindir/v2fly_v5/v2ray"
-  ln -s /usr/bin/hysteria "$_bindir/hysteria2/hysteria"
-  ln -s /usr/bin/naiveproxy "$_bindir/naiveproxy/naiveproxy"
-  ln -s /usr/bin/brook "$_bindir/brook/brook"
 
   install -dm755 "$pkgdir/usr/bin"
   cat > "$pkgdir/usr/bin/v2rayn" <<'EOF'
