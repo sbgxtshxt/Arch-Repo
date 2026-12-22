@@ -1,0 +1,57 @@
+# Maintainer: sbgxtshxt <228515466+sbgxtshxt@users.noreply.github.com>
+
+pkgname=localsend-bin
+pkgver=1.19.1
+pkgrel=1
+pkgdesc="An open source cross-platform alternative to AirDrop (prebuilt binary)"
+arch=('x86_64')
+url="https://github.com/localsend/localsend"
+license=('Apache-2.0')
+depends=(
+  'at-spi2-core'
+  'cairo'
+  'fontconfig'
+  'gdk-pixbuf2'
+  'glib2'
+  'gtk3'
+  'hicolor-icon-theme'
+  'libayatana-appindicator'
+  'libepoxy'
+  'pango'
+)
+provides=('localsend')
+conflicts=('localsend')
+replaces=('localsend')
+options=('!strip' '!debug')
+source=("LocalSend-${pkgver}-linux-x86-64.tar.gz::${url}/releases/download/v${pkgver}/LocalSend-${pkgver}-linux-x86-64.tar.gz")
+sha256sums=('da61fe11af4ce680082206cd8b59dcad214a960dd2336956fea04a7145b8a28e')
+
+package() {
+  install -dm755 "$pkgdir/usr/lib/localsend"
+  cp -a "$srcdir/localsend_app" "$srcdir/data" "$srcdir/lib" \
+    "$pkgdir/usr/lib/localsend/"
+
+  install -dm755 "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/localsend" <<'EOF'
+#!/bin/sh
+export LD_LIBRARY_PATH="/usr/lib/localsend/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec /usr/lib/localsend/localsend_app "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/localsend"
+
+  install -Dm644 "$srcdir/data/flutter_assets/assets/img/logo-512.png" \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/localsend.png"
+
+  install -dm755 "$pkgdir/usr/share/applications"
+  cat > "$pkgdir/usr/share/applications/localsend.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=LocalSend
+Comment=An open source cross-platform alternative to AirDrop
+Exec=/usr/bin/localsend
+Icon=localsend
+Terminal=false
+Categories=Utility;Network;
+StartupWMClass=org.localsend.localsend_app
+EOF
+}

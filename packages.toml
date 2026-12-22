@@ -14,3 +14,31 @@ upstream = "xiaobaimc/myune_music"
 asset = "*linux-x64.tar.xz"
 # Prefix stripped from the release tag to get pkgver.
 tag_prefix = "v"
+
+[[package]]
+name = "localsend-bin"
+pkgbuild = "packages/localsend-bin/PKGBUILD"
+upstream = "localsend/localsend"
+asset = "LocalSend-{version}-linux-x86-64.tar.gz"
+tag_prefix = "v"
+
+[[package]]
+name = "lx-music-desktop-bin"
+pkgbuild = "packages/lx-music-desktop-bin/PKGBUILD"
+upstream = "lyswhut/lx-music-desktop"
+asset = "lx-music-desktop_{version}_amd64.deb"
+tag_prefix = "v"
+
+[[package]]
+name = "piclist-bin"
+pkgbuild = "packages/piclist-bin/PKGBUILD"
+upstream = "Kuingsmile/PicList"
+asset = "PicList-{version}-amd64.deb"
+tag_prefix = "v"
+
+[[package]]
+name = "v2rayn-bin"
+pkgbuild = "packages/v2rayn-bin/PKGBUILD"
+upstream = "2dust/v2rayN"
+asset = "v2rayN-linux-64.deb"
+tag_prefix = ""

@@ -10,7 +10,11 @@ A signed pacman repository for Arch Linux x86_64. Packages are built, signed and
 
 | Package | Description | Upstream |
 | --- | --- | --- |
-| `myune_music-bin` | Flutter-based local music player (prebuilt binary) | [xiaobaimc/myune_music](https://github.com/xiaobaimc/myune_music) |
+| `myune_music-bin` | Flutter-based local music player | [xiaobaimc/myune_music](https://github.com/xiaobaimc/myune_music) |
+| `localsend-bin` | Cross-platform local file sharing app | [localsend/localsend](https://github.com/localsend/localsend) |
+| `lx-music-desktop-bin` | Electron-based music player | [lyswhut/lx-music-desktop](https://github.com/lyswhut/lx-music-desktop) |
+| `piclist-bin` | Cloud storage and image hosting manager | [Kuingsmile/PicList](https://github.com/Kuingsmile/PicList) |
+| `v2rayn-bin` | GUI client for Xray, sing-box and other cores | [2dust/v2rayN](https://github.com/2dust/v2rayN) |
 
 ## Usage
 

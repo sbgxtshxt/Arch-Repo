@@ -1,0 +1,81 @@
+# Maintainer: sbgxtshxt <228515466+sbgxtshxt@users.noreply.github.com>
+
+pkgname=lx-music-desktop-bin
+pkgver=2.12.7
+pkgrel=1
+pkgdesc="一个基于 Electron 的音乐软件（预编译二进制）"
+arch=('x86_64')
+url="https://github.com/lyswhut/lx-music-desktop"
+license=('Apache-2.0' 'LicenseRef-LXMusicAddition')
+depends=(
+  'alsa-lib'
+  'at-spi2-core'
+  'cairo'
+  'cups'
+  'dbus'
+  'expat'
+  'gcc-libs'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
+  'libnotify'
+  'libsecret'
+  'libx11'
+  'libxcb'
+  'libxcomposite'
+  'libxdamage'
+  'libxext'
+  'libxfixes'
+  'libxkbcommon'
+  'libxrandr'
+  'libxss'
+  'libxtst'
+  'mesa'
+  'nspr'
+  'nss'
+  'pango'
+  'systemd-libs'
+  'util-linux-libs'
+  'xdg-utils'
+)
+provides=('lx-music-desktop')
+conflicts=('lx-music-desktop')
+replaces=('lx-music-desktop')
+options=('!strip' '!debug')
+source=("lx-music-desktop_${pkgver}_amd64.deb::${url}/releases/download/v${pkgver}/lx-music-desktop_${pkgver}_amd64.deb")
+sha256sums=('f2f1e55adc535e4da02242ab862558624150f7dab5f29ea72eeaa7e285dc5be4')
+noextract=("lx-music-desktop_${pkgver}_amd64.deb")
+
+package() {
+  local _deb="$srcdir/lx-music-desktop_${pkgver}_amd64.deb"
+  local _work="$srcdir/deb-root"
+  rm -rf "$_work"
+  mkdir -p "$_work"
+  bsdtar -xf "$_deb" -C "$_work"
+  for data in "$_work"/data.tar.*; do
+    bsdtar -xf "$data" -C "$_work"
+  done
+
+  install -dm755 "$pkgdir/usr/lib/lx-music-desktop"
+  cp -a "$_work/opt/lx-music-desktop/." "$pkgdir/usr/lib/lx-music-desktop/"
+
+  install -dm755 "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/lx-music-desktop" <<'EOF'
+#!/bin/sh
+exec /usr/lib/lx-music-desktop/lx-music-desktop "$@"
+EOF
+  chmod 755 "$pkgdir/usr/bin/lx-music-desktop"
+
+  install -dm755 "$pkgdir/usr/share/applications"
+  sed 's|^Exec=.*|Exec=/usr/bin/lx-music-desktop %U|' \
+    "$_work/usr/share/applications/lx-music-desktop.desktop" \
+    > "$pkgdir/usr/share/applications/lx-music-desktop.desktop"
+
+  install -dm755 "$pkgdir/usr/share/icons"
+  cp -a "$_work/usr/share/icons/hicolor" "$pkgdir/usr/share/icons/"
+
+  install -dm755 "$pkgdir/usr/share/licenses/lx-music-desktop"
+  cp -a "$_work/opt/lx-music-desktop/resources/licenses/." \
+    "$pkgdir/usr/share/licenses/lx-music-desktop/"
+}
